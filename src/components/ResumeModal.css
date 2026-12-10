@@ -1,0 +1,216 @@
+.resume-modal {
+  width: min(760px, 100%);
+  max-height: min(90vh, 840px);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+body.dark-mode .resume-modal {
+  border-top: 2px solid var(--accent);
+}
+
+.resume-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card-subtle);
+}
+
+.resume-toolbar-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.resume-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+body.dark-mode .resume-print-btn {
+  border-radius: 999px;
+}
+
+.resume-print-btn:hover {
+  background: var(--accent-hover);
+}
+
+.resume-sheet {
+  padding: 28px 32px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-header h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--heading-color);
+  margin-bottom: 4px;
+}
+
+.resume-role {
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.resume-contact-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.resume-block {
+  margin-bottom: 20px;
+}
+
+.resume-block:last-child {
+  margin-bottom: 0;
+}
+
+.resume-block h3 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+.resume-block > p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.68;
+}
+
+.resume-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.resume-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume-entry-top strong {
+  color: var(--text);
+  font-size: 0.97rem;
+}
+
+.resume-entry-top span {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.resume-entry-org {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-top: 2px;
+}
+
+.resume-entry-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+.resume-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.resume-skill-row strong {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .resume-sheet {
+    padding: 20px;
+  }
+
+  .resume-header {
+    flex-direction: column;
+  }
+
+  .resume-contact-meta {
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+
+  #printable-resume {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: #ffffff;
+    color: #111827;
+  }
+
+  .resume-toolbar {
+    display: none;
+  }
+}

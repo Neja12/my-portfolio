@@ -1,0 +1,181 @@
+:root {
+  /* Light mode: soft stone-white with deep teal accent (preserved) */
+  --bg: #f6f8f7;
+  --section-a: #ffffff;
+  --section-b: #f4f7f6;
+  --card: #ffffff;
+  --card-subtle: #f4f7f6;
+  --input-bg: #ffffff;
+  --chip-bg: #edf3f1;
+
+  --text: #182321;
+  --heading-color: #182321;
+  --text-secondary: #4e5e5b;
+  --text-muted: #6b7d79;
+  --chip-text: #27443f;
+
+  --border: #dce5e2;
+  --border-strong: #c4d3ce;
+
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.08);
+  --accent-border: rgba(13, 148, 136, 0.25);
+  --accent-text: #0f766e;
+  --accent-glow: rgba(13, 148, 136, 0.14);
+  --on-accent: #ffffff;
+
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --shadow-sm: 0 1px 3px rgba(15, 28, 25, 0.05), 0 4px 12px rgba(15, 28, 25, 0.03);
+  --shadow-md: 0 8px 24px rgba(15, 28, 25, 0.08);
+
+  --success-text: #15803d;
+  --success-bg: rgba(22, 163, 74, 0.1);
+  --error-text: #b91c1c;
+  --error-bg: rgba(220, 38, 38, 0.1);
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --nav-height: 76px;
+}
+
+body.dark-mode {
+  /* Dark mode only: deep petrol-teal editorial theme with sage headings & warm gold accent */
+  --bg: #122124;
+  --section-a: #15272a;
+  --section-b: #101e20;
+  --card: #182c30;
+  --card-subtle: #192d31;
+  --input-bg: #101f22;
+  --chip-bg: #1f363a;
+
+  --text: #dce6e6;
+  --heading-color: #93b8bb;
+  --text-secondary: #9cb0b1;
+  --text-muted: #718789;
+  --chip-text: #c7d7d8;
+
+  --border: rgba(147, 184, 187, 0.14);
+  --border-strong: rgba(147, 184, 187, 0.26);
+
+  --accent: #d4ae3f;
+  --accent-hover: #c39d2f;
+  --accent-soft: rgba(212, 174, 63, 0.12);
+  --accent-border: rgba(212, 174, 63, 0.3);
+  --accent-text: #d4ae3f;
+  --accent-glow: rgba(147, 184, 187, 0.08);
+  --on-accent: #132325;
+
+  --nav-bg: rgba(18, 33, 36, 0.88);
+  --shadow-sm: 0 2px 10px rgba(6, 14, 15, 0.25);
+  --shadow-md: 0 12px 28px rgba(6, 14, 15, 0.36);
+
+  --font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --success-text: #86efac;
+  --success-bg: rgba(74, 222, 128, 0.12);
+  --error-text: #fca5a5;
+  --error-bg: rgba(248, 113, 113, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  color: var(--heading-color);
+  letter-spacing: -0.02em;
+}
+
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+section {
+  scroll-margin-top: var(--nav-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
