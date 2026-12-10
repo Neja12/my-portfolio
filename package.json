@@ -10,7 +10,8 @@
     "start": "node server/index.js",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "serve -s dist -l $PORT"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
@@ -19,7 +20,8 @@
     "framer-motion": "^15.0.1",
     "mysql2": "^3.26.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "serve": "^14.2.8"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
